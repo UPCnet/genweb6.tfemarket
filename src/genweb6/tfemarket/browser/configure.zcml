@@ -134,6 +134,14 @@
     />
 
   <browser:page
+    name="tfemarket-offers-confirmed-not-assigned"
+    for="genweb6.tfemarket.content.market.market.IMarket"
+    class=".views.tfemarketOffersConfirmedNotAssigned"
+    layer="..interfaces.IGenweb6TfemarketLayer"
+    permission="genweb.webmaster"
+    />
+
+  <browser:page
     name="tfemarket-utils-request-offer"
     for="zope.interface.Interface"
     class=".views.tfemarketUtilsRequestOffer"

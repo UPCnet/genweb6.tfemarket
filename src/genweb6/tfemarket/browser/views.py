@@ -561,7 +561,7 @@ class tfemarketUtilsExportCSV(BrowserView):
                                    'Codirector university department', 'Number of students', 'Workload', 'Targets',
                                    'Features', 'Requirements', 'Languages', 'Modality', 'Company', 'Possibility of scholarship',
                                    'Confidential', 'Environmental theme', 'Scope of cooperation',
-                                   'Publication date', 'Expiration date', 'Expired', 'State']
+                                   'Creation date', 'Publication date', 'Expiration date', 'Expired', 'State']
                 else:  # Omit Num Students
                     data_header = ['Offer ID', 'Title', 'Description', 'Topic', 'Type', 'TFG/TFM', 'Degrees', 'Keys',
                                    'Teacher ID', 'Teacher fullname', 'Teacher email', 'Teacher university department',
@@ -569,7 +569,7 @@ class tfemarketUtilsExportCSV(BrowserView):
                                    'Codirector university department', 'Workload', 'Targets', 'Features',
                                    'Requirements', 'Languages', 'Modality', 'Company', 'Possibility of scholarship',
                                    'Confidential', 'Environmental theme', 'Scope of cooperation',
-                                   'Publication date', 'Expiration date', 'Expired', 'State']
+                                   'Creation date', 'Publication date', 'Expiration date', 'Expired', 'State']
 
                 writer.writerow(data_header)
 
@@ -615,6 +615,7 @@ class tfemarketUtilsExportCSV(BrowserView):
                             'Yes' if offer.confidential else 'No',
                             'Yes' if offer.environmental_theme else 'No',
                             'Yes' if offer.scope_cooperation else 'No',
+                            offer.created().strftime('%d/%m/%Y'),
                             offer.effective_date.strftime('%d/%m/%Y') if offer.effective_date else "",
                             offer.expiration_date.strftime('%d/%m/%Y') if offer.expiration_date else "",
                             'Yes' if expired else 'No',
@@ -649,6 +650,7 @@ class tfemarketUtilsExportCSV(BrowserView):
                             'Yes' if offer.confidential else 'No',
                             'Yes' if offer.environmental_theme else 'No',
                             'Yes' if offer.scope_cooperation else 'No',
+                            offer.created().strftime('%d/%m/%Y'),
                             offer.effective_date.strftime('%d/%m/%Y') if offer.effective_date else "",
                             offer.expiration_date.strftime('%d/%m/%Y') if offer.expiration_date else "",
                             'Yes' if expired else 'No',
@@ -657,7 +659,7 @@ class tfemarketUtilsExportCSV(BrowserView):
                 filename = market.id + "-offers.csv"
             else:
                 data_header = ['Offer ID', 'Degree ID', 'DNI', 'Fullname', 'Telephone', 'Email',
-                               'PRISMA ID', 'Expedient ID', 'Body', 'State']
+                               'PRISMA ID', 'Expedient ID', 'Body', 'Creation date', 'State']
 
                 writer.writerow(data_header)
 
@@ -681,6 +683,7 @@ class tfemarketUtilsExportCSV(BrowserView):
                         app.prisma_id if app.prisma_id else "",
                         app.codi_expedient if app.codi_expedient else "",
                         app.body if app.body else "",
+                        app.created().strftime('%d/%m/%Y'),
                         appState.title])
 
                 filename = market.id + "-applications.csv"
@@ -866,3 +869,60 @@ class clearErrorsKeys(BrowserView):
                 offer_obj.reindexObject()
 
         transaction.commit()
+
+class tfemarketOffersConfirmedNotAssigned(BrowserView):
+    """ CSV con las ofertas del mercado creadas antes de una fecha (por defecto
+        01/01/2026) que siguen en estado Pública o Intranet pero que ya tienen
+        alguna solicitud de estudiante en estado Confirmada, para revisarlas.
+
+        Parámetro opcional: ?before=AAAA-MM-DD
+    """
+
+    OFFER_STATES = ('public', 'intranet')
+    DEFAULT_BEFORE = '2026-01-01'
+
+    def __call__(self):
+        from DateTime import DateTime
+
+        try:
+            before = DateTime(self.request.form.get('before', self.DEFAULT_BEFORE))
+        except Exception:
+            before = DateTime(self.DEFAULT_BEFORE)
+
+        pc = api.portal.get_tool('portal_catalog')
+        market_path = '/'.join(self.context.getPhysicalPath())
+
+        offers = pc.unrestrictedSearchResults(
+            portal_type='genweb.tfemarket.offer',
+            path={'query': market_path},
+            review_state=list(self.OFFER_STATES),
+            created={'query': before, 'range': 'max'},
+            sort_on='created')
+
+        confirmed_offer_paths = set(
+            app.getPath().rsplit('/', 1)[0]
+            for app in pc.unrestrictedSearchResults(
+                portal_type='genweb.tfemarket.application',
+                path={'query': market_path},
+                review_state='confirmed'))
+
+        output_file = StringIO()
+        writer = csv.writer(output_file, delimiter=',')
+        writer.writerow(['Offer ID', 'Title', 'URL', 'State', 'Created'])
+
+        for brain in offers:
+            if brain.getPath() not in confirmed_offer_paths:
+                continue
+
+            offer = brain._unrestrictedGetObject()
+            writer.writerow([
+                getattr(offer, 'offer_id', '') or '',
+                brain.Title,
+                brain.getURL(),
+                brain.review_state,
+                offer.created().strftime('%d/%m/%Y')])
+
+        filename = '%s-offers-confirmed-not-assigned.csv' % self.context.id
+        self.request.response.setHeader('Content-Type', 'text/csv; charset=utf-8')
+        self.request.response.setHeader('Content-Disposition', 'attachment; filename="%s"' % filename)
+        return '﻿' + output_file.getvalue()
