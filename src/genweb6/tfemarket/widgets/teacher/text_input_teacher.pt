@@ -3,7 +3,7 @@
      tal:omit-tag=""
      i18n:domain="genweb6.tfemarket">
 
-  <input type="text" autocomplete="no" readonly
+  <input type="text" autocomplete="off" readonly
          tal:attributes="id view/id;
                          name view/name;
                          class string:form-control ${view/klass};
@@ -39,20 +39,22 @@
          i18n:attributes="value Search_teacher" />
 
   <div id="form-widgets-teacher_manager-modal" class="modal fade" data-bs-backdrop="static"
-       data-bs-keyboard="false" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true"
+       data-bs-keyboard="false" tabindex="-1" aria-labelledby="form-widgets-teacher_manager-modal-title" aria-hidden="true"
        tal:attributes="data-user view/getId">
 
     <div class="modal-dialog modal-xl">
       <div class="modal-content">
         <div class="modal-header">
-          <h2 class="modal-title" i18n:translate="">Search teacher</h2>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <h2 class="modal-title" id="form-widgets-teacher_manager-modal-title" i18n:translate="">Search teacher</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" i18n:attributes="aria-label Close"></button>
         </div>
         <div class="modal-body">
 
           <tal:block tal:condition="view/hasPermissions">
 
-            <input id="form-widgets-teacher_manager-input" type="text" autocomplete="no"
+            <label for="form-widgets-teacher_manager-input" class="visually-hidden" i18n:translate="">Search teacher</label>
+          <input id="form-widgets-teacher_manager-input" type="text" autocomplete="off"
+                 aria-describedby="form-widgets-teacher_manager-error"
                    class="form-control mb-2"
                    i18n:attributes="placeholder name.surname" />
 
@@ -70,13 +72,16 @@
             No results found.
           </p>
 
-          <table id="form-widgets-teacher_manager-hint" class="table">
+          <table id="form-widgets-teacher_manager-hint" class="table"
+                 data-add-label="Add" i18n:attributes="data-add-label add_person">
             <thead>
+              <tr>
               <th scope="col" i18n:translate="">User</th>
               <th scope="col" i18n:translate="">Fullname</th>
               <th scope="col" i18n:translate="">Email</th>
               <th scope="col" i18n:translate="">Departament</th>
-              <th scope="col"></th>
+              <th scope="col"><span class="visually-hidden" i18n:translate="">Actions</span></th>
+              </tr>
             </thead>
             <tbody>
               <tr><td/><td/><td/><td/><td/></tr>

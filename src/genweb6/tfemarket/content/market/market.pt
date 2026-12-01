@@ -14,19 +14,19 @@
 
 				<div class="alert alert-danger alert-mercat alert-dismissible fade show" role="alert" tal:condition="view/showErrorConfiguration">
 
-					<i class="bi bi-exclamation-triangle-fill me-2"></i>
+					<i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>
 					<strong>Error</strong>
 					<span i18n:translate="">SOA bus or Digital Identity not configured. Contact the site administrator.</span>
-					<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+					<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" i18n:attributes="aria-label Close"></button>
 
 				</div>
 
 				<div class="alert alert-danger alert-mercat alert-dismissible fade show" role="alert" tal:condition="view/showErrorNotConfigured">
 
-					<i class="bi bi-exclamation-triangle-fill me-2"></i>
+					<i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>
 					<strong>Error</strong>
 					<span i18n:translate="">Falta carregar les titulacions.</span>
-					<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+					<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" i18n:attributes="aria-label Close"></button>
 
 				</div>
 
@@ -35,13 +35,13 @@
 				</tal:comment>
 
 				<div class="w-100 text-end mb-3">
-					<button type="button" class="btn btn-outline-secondary me-2 setLangCA">
+					<button type="button" class="btn btn-outline-secondary me-2 setLangCA" lang="ca">
                   <span>Català</span>
                 </button>
-					<button type="button" class="btn btn-outline-secondary me-2 setLangES">
+					<button type="button" class="btn btn-outline-secondary me-2 setLangES" lang="es">
                   <span>Español</span>
                 </button>
-					<button type="button" class="btn btn-outline-secondary setLangEN">
+					<button type="button" class="btn btn-outline-secondary setLangEN" lang="en">
                   <span>English</span>
                 </button>
 				</div>
@@ -64,7 +64,7 @@
 
 									<th scope="col" i18n:translate="">Degree</th>
 									<th scope="col" i18n:translate="">Identifier Offer TFE</th>
-									<th scope="col"></th>
+									<th scope="col"><span class="visually-hidden" i18n:translate="">Actions</span></th>
 
 								</tr>
 
@@ -86,7 +86,7 @@
 											<<< CAMBIO DE ESTADO>>>
 										</tal:comment>
 
-										<button class="btn btn-outline-secondary disabled me-2" type="button" i18n:domain="genweb6.tfemarket.workflow" tal:condition="not:app/workflows" tal:content="app/state">
+										<button class="btn btn-outline-secondary disabled me-2" type="button" disabled="disabled" i18n:domain="genweb6.tfemarket.workflow" tal:condition="not:app/workflows" tal:content="app/state">
                   State</button>
 
 										<div class="dropdown me-2" tal:condition="app/workflows">
@@ -115,19 +115,21 @@
 											<<< EDITAR>>>
 										</tal:comment>
 
-										<a class="btn btn-outline-secondary me-2" i18n:attributes="alt edit" tal:attributes="href string:${app/url}/edit" tal:condition="app/can_edit">
+										<a class="btn btn-outline-secondary me-2" tal:attributes="href string:${app/url}/edit" tal:condition="app/can_edit">
 
-											<i class="bi bi-pencil"></i>
+											<i class="bi bi-pencil" aria-hidden="true"></i>
+<span class="visually-hidden" i18n:translate="edit">Edit</span>
 										</a>
 
 										<tal:comment replace="nothing">
 											<<< INFORMACIÓN>>>
 										</tal:comment>
 
-										<a class="btn btn-outline-info" data-bs-toggle="modal" tal:attributes="data-bs-target string:#modal${app/UID}">
+										<button type="button" class="btn btn-outline-info" data-bs-toggle="modal" tal:attributes="data-bs-target string:#modal${app/UID}">
 
-											<i class="bi bi-info-circle"></i>
-										</a>
+											<i class="bi bi-info-circle" aria-hidden="true"></i>
+<span class="visually-hidden" i18n:translate="application_info">Application information</span>
+										</button>
 
 										<div class="modal fade" tabindex="-1" aria-hidden="true" tal:attributes="id string:modal${app/UID};
                                      aria-labelledby string:modal${app/UID}Label">
@@ -137,7 +139,7 @@
 													<div class="modal-header">
 
 														<h1 class="modal-title fs-5" tal:attributes="id string:modal${app/UID}Label" i18n:translate="">Description</h1>
-														<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+														<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" i18n:attributes="aria-label Close"></button>
 
 													</div>
 													<div class="modal-body">
@@ -207,18 +209,18 @@
 						<<< CREACIÓN OFERTAS Y COLLAPSE BUSCADOR>>>
 					</tal:comment>
 
-					<div class="d-inline-block w-100 text-end my-3" condition="view/checkPermissionCreateOffers">
+					<div class="d-inline-block w-100 text-end my-3">
 
 						<a class="btn btn-primary me-2" tal:condition="view/checkPermissionCreateOffers" tal:attributes="href string:${context/absolute_url}/++add++genweb.tfemarket.offer">
 							<span i18n:translate="">Create an offer</span>
 						</a>
 
-						<a class="btn btn-outline-secondary collapseBtn" data-bs-toggle="collapse" href="#collapseCercador" role="button" aria-expanded="true" aria-controls="collapseCercador" tal:attributes="class string:btn btn-outline-secondary collapseBtn ${ccc/btn};
+						<button type="button" class="btn btn-outline-secondary collapseBtn" data-bs-toggle="collapse" data-bs-target="#collapseCercador" aria-expanded="true" aria-controls="collapseCercador" tal:attributes="class string:btn btn-outline-secondary collapseBtn ${ccc/btn};
                            aria-expanded ccc/aria">
 
 							<span class="collapseShow" i18n:translate="">Show search</span>
 							<span class="collapseHide" i18n:translate="">Hide search</span>
-						</a>
+						</button>
 
 					</div>
 
@@ -237,18 +239,18 @@
 
 								<div class="spinner-mercat position-absolute top-50 start-50 translate-middle d-none">
 									<div class="spinner-border text-primary" role="status">
-										<span class="sr-only">Loading...</span>
+										<span class="visually-hidden" i18n:translate="">Loading...</span>
 									</div>
 								</div>
 
 								<div class="mb-3">
-									<label for="title" class="form-label" i18n:translate="">Text to search</label>
+									<label for="searchTitle" class="form-label" i18n:translate="">Text to search</label>
 									<input name="title" class="form-control" type="text" id="searchTitle" tal:attributes="value save/title|nothing" />
 								</div>
 
 								<div class="mb-3 row g-3">
 									<div class="col-md-9">
-										<label for="degree" class="form-label" i18n:translate="">Degree</label>
+										<label for="searchDegree" class="form-label" i18n:translate="">Degree</label>
 										<select name="degree" class="form-select" id="searchDegree">
                         <tal:block tal:repeat="degree view/getDegrees">
                           <tal:block tal:define="selected python:'degree' in keys and not save['degree'] == 'a' and degree['id'] == save['degree']">
@@ -259,7 +261,7 @@
                       </select>
 									</div>
 									<div class="col-md-3">
-										<label for="topic" class="form-label" i18n:translate="">Topic</label>
+										<label for="searchTopic" class="form-label" i18n:translate="">Topic</label>
 										<select name="topic" class="form-select" id="searchTopic">
                         <option value="a" i18n:translate="">MAll</option>
                         <tal:block tal:repeat="topic view/getTopics">
@@ -274,7 +276,7 @@
 
 								<div class="mb-3 row g-3">
 									<div class="col-md-6">
-										<label for="teacher" class="form-label" i18n:translate="">TFEteacher</label>
+										<label for="searchTeacher" class="form-label" i18n:translate="">TFEteacher</label>
 										<select name="teacher" class="form-select" id="searchTeacher">
                         <option value="a" i18n:translate="">MAll</option>
                         <tal:block tal:repeat="teacher view/getTeachers">
@@ -286,7 +288,7 @@
                       </select>
 									</div>
 									<div class="col-md-3">
-										<label for="departament" class="form-label" i18n:translate="">TFEdepartament</label>
+										<label for="searchDepartament" class="form-label" i18n:translate="">TFEdepartament</label>
 										<select name="departament" class="form-select" id="searchDepartament">
                         <option value="a" i18n:translate="">MAll</option>
                         <tal:block tal:repeat="departament view/getDepartaments">
@@ -298,7 +300,7 @@
                       </select>
 									</div>
 									<div class="col-md-3">
-										<label for="type" class="form-label" i18n:translate="">Type</label>
+										<label for="searchType" class="form-label" i18n:translate="">Type</label>
 										<select name="type" class="form-select" id="searchType">
                           <tal:block tal:repeat="type view/getTypes">
                             <tal:block tal:define="selected python:'type' in keys and not save['type'] == 'a' and type['id'] == save['type']">
@@ -312,7 +314,7 @@
 
 								<div class="mb-3 row g-3">
 									<div class="col-md-6">
-										<label for="company" class="form-label" i18n:translate="">Company</label>
+										<label for="searchCompany" class="form-label" i18n:translate="">Company</label>
 										<select name="company" class="form-select" id="searchCompany">
                           <option value="a" i18n:translate="">All</option>
                           <tal:block tal:repeat="company view/getCompanys">
@@ -324,7 +326,7 @@
                         </select>
 									</div>
 									<div class="col-md-3">
-										<label for="date" class="form-label" i18n:translate="">Date</label>
+										<label for="searchDate" class="form-label" i18n:translate="">Date</label>
 										<select name="date" class="form-select" id="searchDate">
                             <tal:block tal:repeat="date view/getDates">
                               <tal:block tal:define="selected python:'date' in keys and not save['date'] == 'a' and date['id'] == save['date']">
@@ -335,7 +337,7 @@
                           </select>
 									</div>
 									<div class="col-md-3">
-										<label for="state" class="form-label" i18n:translate="">State</label>
+										<label for="searchState" class="form-label" i18n:translate="">State</label>
 										<select name="state" class="form-select" id="searchState">
                             <option value="a" i18n:translate="">MAll</option>
                             <tal:block tal:repeat="state view/getStates">
@@ -349,41 +351,42 @@
 								</div>
 
 								<div class="mb-3 row g-3">
-									<div class="col-md-6" id="searchLanguage">
-										<label for="language" class="form-label d-block" i18n:translate="">Developer language</label>
+									<div class="col-md-6" id="searchLanguage" role="group" aria-labelledby="searchLanguageLabel">
+										<span id="searchLanguageLabel" class="form-label d-block" i18n:translate="">Developer language</span>
 										<tal:block tal:repeat="lang view/getLanguages">
 											<div class="form-check form-check-inline" tal:define="selected python:'language' in keys and view.flattenedString(lang) in save['language']">
 
-												<input name="language" class="form-check-input" type="checkbox" tal:attributes="value lang;
+												<input name="language" class="form-check-input" type="checkbox" tal:attributes="id string:searchLanguage-${repeat/lang/index};
+                                           value lang;
                                            checked python:True if selected else False">
-												<label for="language" class="form-check-label" i18n:translate="" tal:content="lang">Language</label>
+												<label class="form-check-label" i18n:translate="" tal:attributes="for string:searchLanguage-${repeat/lang/index}" tal:content="lang">Language</label>
 											</div>
 										</tal:block>
 									</div>
 									<div class="col-md-3">
-										<label for="grant" class="form-label" i18n:translate="">grant</label>
+										<label for="searchGrant" class="form-label" i18n:translate="">grant</label>
 										<div class="form-check form-switch">
 											<input name="grant" class="form-check-input" type="checkbox" id="searchGrant" role="switch" tal:attributes="checked python:True if 'grant' in keys else False">
 										</div>
 									</div>
 									<div class="col-md-3" tal:condition="view/checkPermissionCreateOffers">
-										<label for="expired" class="form-label" i18n:translate="">show expired</label>
+										<label for="searchExpired" class="form-label" i18n:translate="">show expired</label>
 										<div class="form-check form-switch">
 											<input name="expired" class="form-check-input" type="checkbox" id="searchExpired" role="switch" tal:attributes="checked python:True if 'expired' in keys else False">
 										</div>
 									</div>
 								</div>
 
-								<div class="mb-3 row g-3" id="searchKeys" tal:condition="view/getKeys">
-									<label for="keys" class="form-label" i18n:translate="">Keywords</label>
+								<div class="mb-3 row g-3" id="searchKeys" role="group" aria-labelledby="searchKeysLabel" tal:condition="view/getKeys">
+									<span id="searchKeysLabel" class="form-label" i18n:translate="">Keywords</span>
 									<div class="mt-0">
 										<tal:block tal:repeat="key view/getKeys">
 											<tal:block tal:define="selected python:'key' in keys and view.flattenedString(key) in save['key']">
 
 												<input name="key" class="btn-check" type="checkbox" autocomplete="off" tal:attributes="value key;
-                                           id key;
+                                           id string:searchKey-${repeat/key/index};
                                            checked python:True if selected else False">
-												<label class="btn btn-outline-secondary btn-sm rounded-pill bg-light px-3 me-1 mb-2" tal:attributes="for key" tal:content="key">Key</label>
+												<label class="btn btn-outline-secondary btn-sm rounded-pill bg-light px-3 me-1 mb-2" tal:attributes="for string:searchKey-${repeat/key/index}" tal:content="key">Key</label>
 
 											</tal:block>
 										</tal:block>
@@ -397,7 +400,7 @@
 									</tal:comment>
 
 									<button class="btn btn-primary me-2" type="submit">
-                        <i class="bi bi-search me-1"></i>
+                        <i class="bi bi-search me-1" aria-hidden="true"></i>
                         <span i18n:translate="">Search</span>
                       </button>
 
@@ -425,7 +428,7 @@
 
 					<div class="alert alert-primary alert-mercat d-flex align-items-center d-inline-block" role="alert" tal:condition="not:offers">
 
-						<i class="bi bi-info-circle-fill me-2"></i>
+						<i class="bi bi-info-circle-fill me-2" aria-hidden="true"></i>
 						<div i18n:translate="">No results found.</div>
 					</div>
 
@@ -512,9 +515,10 @@
 												<<< EDITAR>>>
 											</tal:comment>
 
-											<a class="btn btn-outline-secondary ms-2" i18n:attributes="alt edit" tal:attributes="href string:${offer/url}/edit" tal:condition="offer/can_edit">
+											<a class="btn btn-outline-secondary ms-2" tal:attributes="href string:${offer/url}/edit" tal:condition="offer/can_edit">
 
-												<i class="bi bi-pencil"></i>
+												<i class="bi bi-pencil" aria-hidden="true"></i>
+<span class="visually-hidden" i18n:translate="edit">Edit</span>
 											</a>
 
 											<tal:comment replace="nothing">
@@ -555,14 +559,14 @@
 										<tal:block tal:condition="applications">
 											<div class="alert alert-info alert-mercat alert-dismissible fade show" role="alert" tal:condition="offer/assign_offer">
 
-												<i class="bi bi-info-circle-fill me-2"></i>
+												<i class="bi bi-info-circle-fill me-2" aria-hidden="true"></i>
 												<strong>Info</strong>
 												<span i18n:translate="">The current offer contains a confirmed application.</span>
 
 												<a class="btn btn-success" i18n:translate="" tal:attributes="href string:${context/absolute_url}/changeActualState?estat=${offer/assign_offer}&id=${offer/item_path}&offer=${offer/offer_id}&open=Y">
                       Assign the offer </a>
 
-												<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+												<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" i18n:attributes="aria-label Close"></button>
 											</div>
 										</tal:block>
 
@@ -867,7 +871,7 @@
 															<th scope="col" i18n:translate="">Mobile</th>
 															<th scope="col" i18n:translate="">Degree</th>
 															<th scope="col" i18n:translate="">Identifier Offer TFE</th>
-															<th scope="col"></th>
+															<th scope="col"><span class="visually-hidden" i18n:translate="">Actions</span></th>
 
 														</tr>
 
@@ -897,7 +901,7 @@
 																	<<< CAMBIO DE ESTADO>>>
 																</tal:comment>
 
-																<button class="btn btn-outline-secondary disabled me-2" type="button" i18n:domain="genweb6.tfemarket.workflow" tal:condition="not:app/workflows" tal:content="app/state">
+																<button class="btn btn-outline-secondary disabled me-2" type="button" disabled="disabled" i18n:domain="genweb6.tfemarket.workflow" tal:condition="not:app/workflows" tal:content="app/state">
                             State </button>
 
 																<div class="dropdown me-2" tal:condition="app/workflows">
@@ -925,19 +929,21 @@
 																	<<< EDITAR>>>
 																</tal:comment>
 
-																<a class="btn btn-outline-secondary me-2" i18n:attributes="alt edit" tal:attributes="href string:${app/url}/edit" tal:condition="app/can_edit">
+																<a class="btn btn-outline-secondary me-2" tal:attributes="href string:${app/url}/edit" tal:condition="app/can_edit">
 
-																	<i class="bi bi-pencil"></i>
+																	<i class="bi bi-pencil" aria-hidden="true"></i>
+<span class="visually-hidden" i18n:translate="edit">Edit</span>
 																</a>
 
 																<tal:comment replace="nothing">
 																	<<< INFORMACIÓN>>>
 																</tal:comment>
 
-																<a class="btn btn-outline-info" data-bs-toggle="modal" tal:attributes="data-bs-target string:#modal${app/UID}">
+																<button type="button" class="btn btn-outline-info" data-bs-toggle="modal" tal:attributes="data-bs-target string:#modal${app/UID}">
 
-																	<i class="bi bi-info-circle"></i>
-																</a>
+																	<i class="bi bi-info-circle" aria-hidden="true"></i>
+<span class="visually-hidden" i18n:translate="application_info">Application information</span>
+																</button>
 
 																<div class="modal fade" tabindex="-1" aria-hidden="true" tal:attributes="id string:modal${app/UID};
                                                aria-labelledby string:modal${app/UID}Label">
@@ -947,7 +953,7 @@
 																			<div class="modal-header">
 
 																				<h1 class="modal-title fs-5" tal:attributes="id string:modal${app/UID}Label" i18n:translate="">Description</h1>
-																				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+																				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" i18n:attributes="aria-label Close"></button>
 
 																			</div>
 																			<div class="modal-body">

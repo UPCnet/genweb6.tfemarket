@@ -32,7 +32,7 @@
 
           <div>
             <form id="formTFE" class="mb-4" action="@@tfemarket-utils-fix-owner-application" method="post">
-              <label class="form-label" i18n:translate="">application</label>
+              <label for="application" class="form-label" i18n:translate="">application</label>
               <select id="application" name="application" class="form-select mb-3" required="required">
                 <option></option>
                 <option tal:repeat="application view/getApplications"
@@ -42,11 +42,11 @@
                 </option>
               </select>
 
-              <label class="form-label" i18n:translate="">User</label>
+              <label for="userRequest" class="form-label" i18n:translate="">User</label>
               <input class="form-control mb-3" id="userRequest" name="userRequest" type="text" required="required">
 
               <input id="confirm" class="form-check-input me-1" type="checkbox" required="required">
-              <span class="form-check-label" i18n:translate="">Confirmar acció</span>
+              <label for="confirm" class="form-check-label d-inline" i18n:translate="">Confirmar acció</label>
 
               <br>
               <br>

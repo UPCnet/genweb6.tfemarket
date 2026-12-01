@@ -15,26 +15,29 @@
 <metal:main fill-slot="content">
     <tal:main-macro metal:define-macro="main">
 
+     <h1 class="documentFirstHeading" i18n:translate="">Import the offers</h1>
+
      <div metal:use-macro="context/global_statusmessage/macros/portal_message">
          Status message
      </div>
 
       <form method="post" enctype="multipart/form-data" action="import_ofertes">
 
-        <label class="form-label" i18n:translate="">Select the market where you want to import the offers.</label>
-        <select class="form-select mb-3" name="market" required>
+        <label for="importMarket" class="form-label" i18n:translate="">Select the market where you want to import the offers.</label>
+        <select class="form-select mb-3" id="importMarket" name="market" required>
           <tal:block tal:repeat="market view/getMarkets">
             <option tal:attributes="value market/value" tal:content="market/title"></option>
           </tal:block>
         </select>
 
-        <label>El fitxer té capçaleres?</label><br>
+        <span id="csvHeadersLabel">El fitxer té capçaleres?</span><br>
 
-        <input class="form-check-input mb-3 me-1" name="csv_headers" type="checkbox" value="yes">
-        <span class="form-check-label" i18n:translate="">Si</span><br>
+        <input class="form-check-input mb-3 me-1" id="csvHeaders" name="csv_headers" type="checkbox" value="yes"
+               aria-describedby="csvHeadersLabel">
+        <label for="csvHeaders" class="form-check-label d-inline" i18n:translate="">Si</label><br>
 
-        <label i18n:translate="">Add the .csv file separated by , with the offers:</label>
-        <input class="form-control mb-3" name="offersfile" type="file" />
+        <label for="offersfile" i18n:translate="">Add the .csv file separated by , with the offers:</label>
+        <input class="form-control mb-3" id="offersfile" name="offersfile" type="file" />
 
         <button class="btn btn-large btn-primary" name="save" type="submit" i18n:translate="">Import the offers</button>
 

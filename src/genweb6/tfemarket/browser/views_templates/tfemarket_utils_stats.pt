@@ -42,12 +42,12 @@
                    tal:define="states view/getStates">
               <thead>
                 <tr>
-                  <th class="th-sm" i18n:translate="">Degree</th>
-                  <th class="th-sm" tal:repeat="state states"
+                  <th class="th-sm" scope="col" i18n:translate="">Degree</th>
+                  <th class="th-sm" scope="col" tal:repeat="state states"
                       tal:content="state/lit">
                     State
                   </th>
-                  <th class="th-sm" i18n:translate="">Total</th>
+                  <th class="th-sm" scope="col" i18n:translate="">Total</th>
                 </tr>
               </thead>
               <tbody>
@@ -65,7 +65,7 @@
               </tbody>
               <tfoot>
                 <tr tal:define="total view/getTotalInfo">
-                  <th tal:content="total/title">Degree</th>
+                  <th scope="row" tal:content="total/title">Degree</th>
                   <th class="redirect" tal:repeat="state states" tal:content="python:total[state['id']]"
                       tal:attributes="data-filters string:?search&state=${state/id}">
                     Count

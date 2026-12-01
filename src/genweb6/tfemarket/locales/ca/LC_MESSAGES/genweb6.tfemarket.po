@@ -819,7 +819,7 @@ msgstr "UPC Mercat TFE (genweb.tfemarket)"
 
 #: ../content/offer/offer.py:319
 msgid "Un crèdit ECTS equival a 25 hores de treball. La càrrega de treball s'adaptarà als crèdits de la titulació."
-msgstr "Un crèdit ECTS equival a 25 hores de treball. La càrrega de treball s\'adaptarà als crèdits de la titulació."
+msgstr "Un crèdit ECTS equival a 25 hores de treball. La càrrega de treball s'adaptarà als crèdits de la titulació."
 
 #: ../controlpanels/tfemarket.py:192
 msgid "Uncheck this option if you do not want to see the number of students in an offer"
@@ -1036,3 +1036,15 @@ msgstr "Mostrar totes les ofertes per defecte"
 
 msgid "Teachers will still see their default offers when accessing"
 msgstr "Els professors veuran les seves ofertes per defecte quan accedeixin"
+
+msgid "application_info"
+msgstr "Informació de la sol·licitud"
+
+msgid "Actions"
+msgstr "Accions"
+
+msgid "Loading..."
+msgstr "Carregant..."
+
+msgid "add_person"
+msgstr "Afegeix"

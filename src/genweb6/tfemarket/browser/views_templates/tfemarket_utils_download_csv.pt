@@ -33,8 +33,8 @@
 
           <div>
             <form id="formTFE" action="@@tfemarket-utils-export-csv" method="post">
-              <label class="form-label" i18n:translate="">Select the market from which you want to export the data.</label>
-              <select class="form-select mb-3" name="UID" required>
+              <label for="exportMarket" class="form-label" i18n:translate="">Select the market from which you want to export the data.</label>
+              <select class="form-select mb-3" id="exportMarket" name="UID" required>
                 <tal:block tal:repeat="tfe tfes">
                   <option tal:attributes="value tfe/UID" tal:content="tfe/Title"></option>
                 </tal:block>

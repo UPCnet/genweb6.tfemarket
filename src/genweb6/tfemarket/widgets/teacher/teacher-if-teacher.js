@@ -29,10 +29,11 @@ $.ajax({
         field += "<td class='align-middle fullname'>" + value['fullname'] + "</td>";
         field += "<td class='align-middle email'>" + value['email'] + "</td>";
         field += "<td class='align-middle dept'>" + value['dept'] + "</td>";
-        field += "<td scope='row' class='actions'>";
-        field += "<a class='btn btn-sm btn-outline-secondary label add' alt='add' onclick='addTeacher(this)'>";
-        field += "<i class='bi bi-plus'></i>";
-        field += "</a>";
+        field += "<td class='actions'>";
+        field += "<button type='button' class='btn btn-sm btn-outline-secondary label add' onclick='addTeacher(this)'>";
+        field += "<i class='bi bi-plus' aria-hidden='true'></i>";
+        field += "<span class='visually-hidden'>" + ($('#form-widgets-teacher_manager-hint').attr('data-add-label') || 'Add') + ' ' + value['fullname'] + "</span>";
+        field += "</button>";
         field += "</td>";
         field += "</tr>";
         $("#form-widgets-teacher_manager-hint").append(field);

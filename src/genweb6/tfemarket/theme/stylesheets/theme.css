@@ -1,6 +1,10 @@
+@charset "UTF-8";
 /* line 1, ../scss/_market.scss */
 body.portaltype-genweb-tfemarket-market {
   /* Collapses cambio de literal y movimiento de la flecha */
+  /* Píldoras de paraules clau i botons «Veure totes les ofertes»: el gris
+     secundari (#6c757d) sobre bg-light (#f8f9fa) donava 4,45:1. Amb #5c636a
+     passa l'AA (5,7:1). Els estats marcat i hover no canvien. */
 }
 /* line 5, ../scss/_market.scss */
 body.portaltype-genweb-tfemarket-market article#content #social_tags,
@@ -36,30 +40,36 @@ body.portaltype-genweb-tfemarket-market .collapseBtn > span:after {
   top: 0.1rem;
   font-size: var(--gw-font-size-xs);
 }
-/* line 53, ../scss/_market.scss */
+/* line 54, ../scss/_market.scss */
+body.portaltype-genweb-tfemarket-market button.btn-outline-secondary.bg-light:not(:hover):not(:active),
+body.portaltype-genweb-tfemarket-market a.btn-outline-secondary.bg-light:not(:hover):not(:active),
+body.portaltype-genweb-tfemarket-market .btn-check:not(:checked) + .btn-outline-secondary.bg-light:not(:hover) {
+  color: #5c636a;
+}
+/* line 62, ../scss/_market.scss */
 body.portaltype-genweb-tfemarket-market #collapseCercador > .card {
   background-image: url(++theme++genweb6.tfemarket/img/pattern-tfe.png);
 }
 @media (max-width: 576px) {
-  /* line 60, ../scss/_market.scss */
+  /* line 69, ../scss/_market.scss */
   body.portaltype-genweb-tfemarket-market .badges {
     justify-content: flex-end;
     flex-wrap: wrap;
   }
-  /* line 64, ../scss/_market.scss */
+  /* line 73, ../scss/_market.scss */
   body.portaltype-genweb-tfemarket-market .badges .badge {
     margin-bottom: 0.25rem;
   }
 }
 
-/* line 71, ../scss/_market.scss */
+/* line 80, ../scss/_market.scss */
 #form-widgets-teacher_manager-error,
 #form-widgets-codirector-error {
-  color: #FF0000;
+  color: #b02a37;
   display: none;
 }
 
-/* line 77, ../scss/_market.scss */
+/* line 87, ../scss/_market.scss */
 #form-widgets-teacher_manager-error.viewError,
 #form-widgets-teacher_manager-warn.viewWarn,
 #form-widgets-codirector-error.viewError,
@@ -67,7 +77,7 @@ body.portaltype-genweb-tfemarket-market #collapseCercador > .card {
   display: block;
 }
 
-/* line 84, ../scss/_market.scss */
+/* line 94, ../scss/_market.scss */
 #form-widgets-teacher_manager-warn,
 #form-widgets-codirector-warn {
   display: none;

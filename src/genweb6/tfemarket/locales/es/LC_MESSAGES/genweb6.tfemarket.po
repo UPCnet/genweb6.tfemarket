@@ -1036,3 +1036,15 @@ msgstr "Mostrar todas las ofertas por defecto"
 
 msgid "Teachers will still see their default offers when accessing"
 msgstr "Los profesores seguirán viendo sus ofertas por defecto al acceder"
+
+msgid "application_info"
+msgstr "Información de la solicitud"
+
+msgid "Actions"
+msgstr "Acciones"
+
+msgid "Loading..."
+msgstr "Cargando..."
+
+msgid "add_person"
+msgstr "Añadir"

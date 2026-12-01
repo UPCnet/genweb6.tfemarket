@@ -3,7 +3,7 @@
      tal:omit-tag=""
      i18n:domain="genweb6.tfemarket">
 
-  <input type="text" autocomplete="no" readonly
+  <input type="text" autocomplete="off" readonly
          tal:attributes="id view/id;
                          name view/name;
                          class string:form-control ${view/klass};
@@ -40,17 +40,19 @@
 
 
   <div id="form-widgets-codirector-modal" class="modal fade" data-bs-backdrop="static"
-       data-bs-keyboard="false" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+       data-bs-keyboard="false" tabindex="-1" aria-labelledby="form-widgets-codirector-modal-title" aria-hidden="true">
 
     <div class="modal-dialog modal-xl">
       <div class="modal-content">
         <div class="modal-header">
-          <h2 class="modal-title" i18n:translate="">Search codirector</h2>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <h2 class="modal-title" id="form-widgets-codirector-modal-title" i18n:translate="">Search codirector</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" i18n:attributes="aria-label Close"></button>
         </div>
         <div class="modal-body">
 
-          <input id="form-widgets-codirector-input" type="text" autocomplete="no"
+          <label for="form-widgets-codirector-input" class="visually-hidden" i18n:translate="">Search codirector</label>
+          <input id="form-widgets-codirector-input" type="text" autocomplete="off"
+                 aria-describedby="form-widgets-codirector-error"
                  class="form-control mb-2"
                  i18n:attributes="placeholder name.surname"/>
 
@@ -66,13 +68,16 @@
             No results found.
           </p>
 
-          <table id="form-widgets-codirector-hint" class="table">
+          <table id="form-widgets-codirector-hint" class="table"
+                 data-add-label="Add" i18n:attributes="data-add-label add_person">
             <thead>
+              <tr>
               <th scope="col" i18n:translate="">User</th>
               <th scope="col" i18n:translate="">Fullname</th>
               <th scope="col" i18n:translate="">Email</th>
               <th scope="col" i18n:translate="">Codirector University department</th>
-              <th scope="col"></th>
+              <th scope="col"><span class="visually-hidden" i18n:translate="">Actions</span></th>
+              </tr>
             </thead>
             <tbody>
               <tr><td/><td/><td/><td/><td/></tr>

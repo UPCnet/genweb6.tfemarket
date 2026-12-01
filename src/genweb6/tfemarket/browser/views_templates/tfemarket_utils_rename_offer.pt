@@ -32,8 +32,8 @@
 
           <div>
             <form id="formTFE" action="@@tfemarket-utils-rename-offer" method="post">
-              <label class="form-label" i18n:translate="">offer</label>
-              <select class="form-select mb-3" id="offer" name="offer" style="width: 100" required="required"
+              <label for="offer" class="form-label" i18n:translate="">offer</label>
+              <select class="form-select mb-3" id="offer" name="offer" required="required"
                       tal:define="offers view/getOffers">
                 <option></option>
                 <option tal:repeat="offer offers/ok"
@@ -49,17 +49,17 @@
                 </option>
               </select>
 
-              <label class="form-label" i18n:translate="">Title</label>
-              <span class="formHelp" i18n:translate="">
+              <label for="newTitle" class="form-label" i18n:translate="">Title</label>
+              <span class="formHelp" id="newTitleHelp" i18n:translate="">
                 When changing the title, the short name will be automatically updated.
               </span>
-              <input class="form-control mb-3" id="newTitle" name="newTitle" type="text" required="required">
+              <input class="form-control mb-3" id="newTitle" name="newTitle" type="text" required="required" aria-describedby="newTitleHelp">
 
-              <label class="form-label" i18n:translate="">Shortname</label>
+              <label for="newShortname" class="form-label" i18n:translate="">Shortname</label>
               <input class="form-control mb-3" id="newShortname" name="newShortname" type="text" required="required">
 
               <input class="form-check-input me-1" id="confirm" type="checkbox" required="required">
-              <span class="form-check-label" i18n:translate="">Confirm the rename of offer.</span>
+              <label for="confirm" class="form-check-label d-inline" i18n:translate="">Confirm the rename of offer.</label>
 
               <br>
               <br>

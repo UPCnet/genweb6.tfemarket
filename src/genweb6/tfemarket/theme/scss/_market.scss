@@ -48,6 +48,15 @@ body.portaltype-genweb-tfemarket-market {
     }
   }
 
+  /* Píldoras de paraules clau i botons «Veure totes les ofertes»: el gris
+     secundari (#6c757d) sobre bg-light (#f8f9fa) donava 4,45:1. Amb #5c636a
+     passa l'AA (5,7:1). Els estats marcat i hover no canvien. */
+  button.btn-outline-secondary.bg-light:not(:hover):not(:active),
+  a.btn-outline-secondary.bg-light:not(:hover):not(:active),
+  .btn-check:not(:checked) + .btn-outline-secondary.bg-light:not(:hover) {
+    color: #5c636a;
+  }
+
   #collapseCercador {
 
     & > .card {
@@ -70,7 +79,8 @@ body.portaltype-genweb-tfemarket-market {
 
 #form-widgets-teacher_manager-error,
 #form-widgets-codirector-error {
-  color: #FF0000;
+  // #FF0000 donava 4,0:1 sobre blanc; #b02a37 passa l'AA (6,5:1).
+  color: #b02a37;
   display: none
 }
 

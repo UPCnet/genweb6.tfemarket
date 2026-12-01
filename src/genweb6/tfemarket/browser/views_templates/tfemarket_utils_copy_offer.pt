@@ -32,7 +32,7 @@
 
           <div>
             <form id="formTFE" action="@@tfemarket-utils-copy-offer" method="post">
-              <label class="form-label" i18n:translate="">offer</label>
+              <label for="offer" class="form-label" i18n:translate="">offer</label>
               <select id="offer" name="offer" class="form-select mb-3" required="required">
                 <option></option>
                 <option tal:repeat="offer view/getOffers"
@@ -43,7 +43,7 @@
               </select>
 
               <input id="confirm" class="form-check-input me-1" type="checkbox" required="required">
-              <span class="form-check-label" i18n:translate="">Confirm the copy of offer.</span>
+              <label for="confirm" class="form-check-label d-inline" i18n:translate="">Confirm the copy of offer.</label>
 
               <br>
               <br>

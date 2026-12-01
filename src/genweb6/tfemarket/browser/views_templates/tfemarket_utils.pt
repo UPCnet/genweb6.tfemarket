@@ -35,7 +35,7 @@
               <li class="list-group-item">
                 <a class="text-decoration-none"
                    tal:attributes="href string:${portal_url}/@@tfemarket-utils-copy-offer">
-                  <i class="bi bi-clipboard"></i>
+                  <i class="bi bi-clipboard" aria-hidden="true"></i>
                   <span i18n:translate="">Copy offer</span>
                 </a>
               </li>
@@ -43,7 +43,7 @@
               <li class="list-group-item">
                 <a class="text-decoration-none"
                    tal:attributes="href string:${portal_url}/@@tfemarket-utils-rename-offer">
-                  <i class="bi bi-pencil"></i>
+                  <i class="bi bi-pencil" aria-hidden="true"></i>
                   <span i18n:translate="">Rename offer</span>
                 </a>
               </li>
@@ -51,7 +51,7 @@
                <li class="list-group-item">
                 <a class="text-decoration-none"
                    tal:attributes="href string:${portal_url}/@@tfemarket-utils-delete-offer">
-                  <i class="bi bi-trash"></i>
+                  <i class="bi bi-trash" aria-hidden="true"></i>
                   <span i18n:translate="">Delete offer</span>
                 </a>
               </li>
@@ -64,7 +64,7 @@
               <li class="list-group-item">
                 <a class="text-decoration-none"
                    tal:attributes="href string:${portal_url}/@@tfemarket-utils-stats">
-                  <i class="bi bi-bar-chart"></i>
+                  <i class="bi bi-bar-chart" aria-hidden="true"></i>
                   <span i18n:translate="">Stats</span>
                 </a>
               </li>
@@ -72,7 +72,7 @@
               <li class="list-group-item">
                 <a class="text-decoration-none"
                    tal:attributes="href string:${portal_url}/@@tfemarket-utils-download-csv">
-                  <i class="bi bi-download"></i>
+                  <i class="bi bi-download" aria-hidden="true"></i>
                   <span i18n:translate="">Download CSV</span>
                 </a>
               </li>
@@ -85,7 +85,7 @@
               <li class="list-group-item">
                 <a class="text-decoration-none"
                    tal:attributes="href string:${portal_url}/@@tfemarket-utils-request-offer">
-                  <i class="bi bi-envelope-paper"></i>
+                  <i class="bi bi-envelope-paper" aria-hidden="true"></i>
                   <span i18n:translate="">Request offer</span>
                 </a>
               </li>
@@ -93,7 +93,7 @@
               <li class="list-group-item">
                 <a class="text-decoration-none"
                    tal:attributes="href string:${portal_url}/@@tfemarket-utils-fix-owner-application">
-                  <i class="bi bi-person-gear"></i>
+                  <i class="bi bi-person-gear" aria-hidden="true"></i>
                   <span i18n:translate="">Fix owner application</span>
                 </a>
               </li>
