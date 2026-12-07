@@ -2,11 +2,21 @@ Changelog
 =========
 
 
-1.26 (unreleased)
+1.26 (2026-12-07)
 -----------------
 
-- Nothing changed yet.
-
+* [FIX] Dependabot: cross-spawn 7.0.6 → 7.1.2 (alertas #74) [Iago López]
+* [FIX] Accesibilidad (WCAG 2.2 AA): buscador del mercado, widgets de profesor y codirector y utilidades [Iago López]
+  - Mercado: labels del buscador asociados a sus controles, grupos de idioma y palabras clave con nombre, editar e información con nombre accesible, información y «Mostra/Amaga cercador» como <button>, iconos con aria-hidden, «Close» traducido, lang en los botones de idioma.
+  - Contraste: error de los widgets #b02a37 y texto gris de píldoras y botones bg-light #5c636a.
+  - Widgets de profesor y codirector: «añadir» como <button> con nombre (ya se puede elegir con teclado), label en el buscador del modal, aria-labelledby correcto, autocomplete="off".
+  - Utilidades: labels con for/id, confirmaciones como <label>, h1 en import_titulacions, import_ofertes y reset_offers_counter, celdas de estadísticas activables con teclado.
+  - locales/ca: corregido un \' que hacía fallar msgfmt.
+* [ADD] Vista tfemarket-offers-confirmed-not-assigned y fecha de creación en la exportación CSV [Iago López]
+  - Nueva vista sobre el mercado (Manager/WebMaster) que descarga un CSV con las
+  ofertas creadas antes de 2026 (?before=AAAA-MM-DD) que siguen en Pública o
+  Intranet y tienen alguna solicitud Confirmada.
+  - tfemarket-utils-export-csv: columna "Creation date" en ofertas y solicitudes.
 
 1.25 (2026-11-02)
 -----------------
